@@ -1,0 +1,25 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+
+<h1>{{ title }}</h1>
+<p><strong>By {{ author }}</strong></p>
+
+{%- if status == 'Available' -%}
+    <span class="badge badge-success">Available</span>
+{%- elif status == 'Issued' -%}
+    <span class="badge badge-danger">Issued</span>
+{%- endif -%}
+
+<p>Publisher: <strong>{{ publisher or 'Unknown' }}</strong></p>
+<p>ISBN: <strong>{{ isbn or 'N/A' }}</strong></p>
+
+{# Only show the image if it exists #}
+{% if img %}
+    <img src="{{ frappe.utils.get_url(img) }}" alt="{{ article_name }}" class="img-fluid my-3">
+{% endif %}
+
+
+<p>{{ description or 'No description available.' }}</p>
+
+{% endblock %}
